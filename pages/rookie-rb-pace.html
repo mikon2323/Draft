@@ -1,0 +1,315 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rookie RB Yard Pace</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column. The chart is a football field turned sideways: yard lines are the grid, and the 1,000-yard line is the goal line. */
+:root {
+  --bg: #EDF2EC; --surface: #F8FAF6; --ink: #14241B; --muted: #56695D;
+  --grid: #CDD8CE; --bar: #17824F; --bar-tint: #A9D3BB; --goal: #A66A00; --line: #17824F; --comp: #7A4FC4;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1712; --surface: #15231C; --ink: #E6EFE8; --muted: #93A69A;
+  --grid: #25382E; --bar: #3DBE7F; --bar-tint: #1F5A3E; --goal: #F2C230; --line: #2FA368; --comp: #9B78E0; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D1712; --surface: #15231C; --ink: #E6EFE8; --muted: #93A69A;
+  --grid: #25382E; --bar: #3DBE7F; --bar-tint: #1F5A3E; --goal: #F2C230; --line: #2FA368; --comp: #9B78E0; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5 }
+.wrap { max-width: 60rem; margin: 0 auto; padding-block: 2.5rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 2.5rem }
+.eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600 }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 9vw, 5rem); line-height: .95; margin: .4rem 0 1rem; text-transform: uppercase; text-wrap: balance }
+h1 em { font-style: normal; color: var(--goal) }
+h2 { font-family: var(--display); font-weight: 800; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 .75rem; text-wrap: balance }
+.lead { max-width: 38rem; margin: 0; font-size: 1.1rem }
+.muted { color: var(--muted) }
+.tnum { font-variant-numeric: tabular-nums }
+
+.facts { display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; margin-top: 1.5rem }
+.fact b { display: block; font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: 1 }
+.fact span { font-size: .9rem; color: var(--muted) }
+
+/* chart */
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .85rem; color: var(--muted); margin-bottom: .75rem }
+.legend i { display: inline-block; width: 1.4rem; height: .6rem; border-radius: 2px; vertical-align: middle; margin-right: .35rem }
+.legend .notch { width: 3px; height: 1rem; background: var(--ink); border-radius: 0 }
+.chart { background: var(--surface); border-radius: 6px; padding: .5rem 1rem 1rem }
+.row, .axis { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 5.5rem; column-gap: 1rem; align-items: stretch }
+.row { min-height: 3.6rem; cursor: default; outline: none }
+.row:hover .who strong, .row:focus-visible .who strong { text-decoration: underline; text-underline-offset: 3px }
+.row:focus-visible { box-shadow: 0 0 0 2px var(--goal); border-radius: 4px }
+.who { align-self: center; line-height: 1.2; min-width: 0 }
+.who strong { font-weight: 600; display: block }
+.who small { color: var(--muted); font-size: .8rem; display: block }
+.track { position: relative; min-height: 3rem;
+  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px); background-size: calc(100% / 6) 100%;
+  border-right: 1px solid var(--grid) }
+.track::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(100% / 1.5); width: 2px; margin-left: -1px; background: var(--goal) }
+.bar { position: absolute; left: 0; top: 50%; height: 16px; margin-top: -8px; border-radius: 0 4px 4px 0; transform-origin: left; animation: grow .7s cubic-bezier(.2,.7,.2,1) both }
+.bar.pace { background: var(--bar-tint) }
+.bar.now { background: var(--bar); z-index: 1; box-shadow: 2px 0 0 var(--surface) }
+.fin { position: absolute; top: 50%; width: 3px; height: 26px; margin: -13px 0 0 -1px; background: var(--ink); z-index: 2 }
+@keyframes grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@media (prefers-reduced-motion: reduce) { .bar { animation: none } }
+.num { align-self: center; text-align: right; line-height: 1.1 }
+.num b { font-family: var(--display); font-weight: 800; font-size: 1.7rem; line-height: 1; display: block }
+.num small { color: var(--muted); font-size: .8rem }
+.axis { position: sticky; top: env(safe-area-inset-top, 0px); background: var(--surface); z-index: 3; padding-block: .5rem; font-size: .78rem; color: var(--muted) }
+.axis .ticks { position: relative; height: 2.2rem }
+.axis .ticks span { position: absolute; bottom: 0; transform: translateX(-50%); font-family: var(--display); font-weight: 600; font-size: 1rem; white-space: nowrap }
+.axis .ticks span:first-child { transform: none }
+.axis .ticks span:last-child { transform: translateX(-100%) }
+.axis .ticks .g { color: var(--goal); font-weight: 800 }
+.axis .ticks .gl { position: absolute; top: 0; bottom: auto; font-family: var(--body); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--goal); font-weight: 600 }
+.axis .h { align-self: end; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; font-size: .7rem }
+.axis .h:last-child { text-align: right }
+@media (max-width: 640px) {
+  .chart { padding-inline: .75rem }
+  .row { grid-template-columns: minmax(0, 1fr) auto; padding-top: .6rem }
+  .row .track { grid-column: 1 / -1; grid-row: 2; min-height: 1.9rem }
+  .row .num { grid-column: 2; grid-row: 1; display: flex; align-items: baseline; gap: .4rem }
+  .row .num b { font-size: 1.4rem }
+  .axis { grid-template-columns: minmax(0, 1fr) }
+  .axis .h { display: none }
+  .axis .ticks .odd { display: none }
+}
+#tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--bg); padding: .6rem .75rem; border-radius: 4px; font-size: .82rem; line-height: 1.45; max-width: 16rem }
+#tip b { font-weight: 600 }
+#tip table { border-collapse: collapse } #tip td { padding: 0 } #tip td:last-child { text-align: right; padding-left: 1rem; font-variant-numeric: tabular-nums }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2.5rem }
+/* line chart */
+.sub { max-width: 42rem; margin: 0 0 1rem; color: var(--muted) }
+.lcwrap { background: var(--surface); border-radius: 6px; padding: 1rem; display: flex; flex-direction: column; gap: .75rem }
+.lctop { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; align-items: center; font-size: .85rem; color: var(--muted) }
+.lctop label { font-weight: 600; color: var(--ink) }
+#pick { font: inherit; padding: .4rem .6rem; background: var(--bg); color: var(--ink); border: 1px solid var(--grid); border-radius: 4px; max-width: 100% }
+#pick:focus-visible, .rb:focus-visible { outline: 2px solid var(--goal); outline-offset: 2px }
+.key { display: inline-flex; align-items: center; gap: .4rem }
+.key svg { width: 26px; height: 8px; flex: none }
+#lc { display: block; width: 100%; touch-action: pan-y; cursor: pointer }
+#lc path { fill: none }
+#lc .g { stroke: var(--grid); stroke-width: 1 }
+#lc .tk { fill: var(--muted); font: 12px var(--body) }
+#lc .bg { stroke: var(--muted); stroke-width: 1.25; opacity: .3 }
+#lc .bg.hv { opacity: 1; stroke: var(--ink); stroke-width: 2 }
+#lc .cp { stroke: var(--comp); stroke-width: 2; stroke-dasharray: 6 4 }
+#lc .halo { stroke: var(--surface); stroke-width: 7 }
+#lc .me { stroke: var(--line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round }
+#lc .med { fill: var(--line); stroke: var(--surface); stroke-width: 2 }
+#lc .cpd { fill: var(--comp); stroke: var(--surface); stroke-width: 2 }
+#lc .lb { font: 600 13px var(--body); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round }
+#lccap { margin: 0; font-size: .95rem; max-width: 44rem }
+/* comparison table */
+.tw { overflow-x: auto }
+.cmp { border-collapse: collapse; width: 100%; min-width: 52rem; font-size: .92rem }
+.cmp th, .cmp td { padding: .55rem 1rem .55rem 0; text-align: left; border-top: 1px solid var(--grid); vertical-align: top; font-weight: 400 }
+.cmp thead th { border-top: 0; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--muted) }
+.cmp small { display: block; color: var(--muted); font-size: .78rem }
+.cmp tr.on th, .cmp tr.on td { background: var(--surface) }
+.rb { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column }
+.list li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--grid) }
+.list li span:last-child { color: var(--muted); text-align: right }
+.notes { max-width: 42rem; display: flex; flex-direction: column; gap: .6rem; margin: 0; padding-left: 1.1rem }
+footer { font-size: .85rem; color: var(--muted); max-width: 42rem }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">2026 drafted rookie running backs · through Week 13</div>
+    <h1>Who's on pace for <em>1,000?</em></h1>
+    <p class="lead">Emmett Johnson leads the class with 788 scrimmage yards, more of them now as a receiver than as a runner, and is on a 1,116-yard pace. Jonah Coleman added 93 and produces at the best rate in the class, but has played seven of Denver's twelve games.</p>
+    <div class="facts">
+      <div class="fact"><b class="tnum">788</b><span>Johnson's scrimmage yards, most in the class</span></div>
+      <div class="fact"><b class="tnum">87.6</b><span>Coleman's scrimmage yards per game, best in the class</span></div>
+      <div class="fact"><b class="tnum">2</b><span>rookies producing at a 1,000-yard rate</span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>17-game scrimmage yards pace</h2>
+    <div class="legend">
+      <span><i style="background:var(--bar)"></i>Scrimmage yards so far (rushing plus receiving)</span>
+      <span><i style="background:var(--bar-tint)"></i>Pace over 17 games</span>
+      <span><i class="notch"></i>Likely finish, counting games already missed</span>
+    </div>
+    <div class="chart">
+      <div class="axis">
+        <div class="h">Player</div>
+        <div class="ticks">
+          <span style="left:0">0</span><span class="odd" style="left:16.667%">250</span><span style="left:33.333%">500</span><span class="odd" style="left:50%">750</span><span class="g" style="left:66.667%">1,000</span><span class="odd" style="left:83.333%">1,250</span><span style="left:100%">1,500</span>
+        </div>
+        <div class="h">Pace</div>
+      </div>
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Yards by game</h2>
+    <p class="sub">Running scrimmage yards (rushing plus receiving) after each game played. Pick a rookie to see his line against the full rookie season of his closest comparison.</p>
+    <div class="lcwrap">
+      <div class="lctop">
+        <label for="pick">Rookie</label>
+        <select id="pick"></select>
+        <span class="key"><svg viewBox="0 0 26 8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--line)" stroke-width="3"/></svg>Selected rookie</span>
+        <span class="key"><svg viewBox="0 0 26 8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--comp)" stroke-width="2" stroke-dasharray="6 4"/></svg>Closest comparison, full rookie season</span>
+        <span class="key"><svg viewBox="0 0 26 8"><line x1="0" y1="4" x2="26" y2="4" stroke="var(--muted)" stroke-width="1.25" opacity=".5"/></svg>Other 2026 rookies</span>
+      </div>
+      <svg id="lc" role="img" aria-label="Line chart of running scrimmage yards by game played for each 2026 rookie running back"></svg>
+      <p id="lccap"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Closest rookie comparison</h2>
+    <p class="sub">Each 2026 rookie is matched to the drafted running back from 2010–2025 whose rookie year looked most alike after the same number of games. Select a name to show the pair on the chart above.</p>
+    <div class="tw">
+      <table class="cmp tnum">
+        <thead><tr><th>2026 rookie</th><th>Games</th><th>Rushing</th><th>Receiving</th><th>Closest comparison</th><th>His line at the same point</th><th>His rookie scrimmage yards</th><th>Next closest</th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>No touches yet</h2>
+    <ul class="list" style="max-width:36rem">
+      <li><span>Adam Randall, BAL · #174</span><span>No games played</span></li>
+      <li><span>Eli Heidenreich, PIT · #230</span><span>1 game, no touches</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Reading the board</h2>
+    <ul class="notes">
+      <li><b>Johnson</b> had a quiet Week 13 with 30 yards. 401 of his 788 yards have come on catches.</li>
+      <li><b>Coleman</b> is on a 1,489-yard rate over 17 games, but with five games left his likely finish is 1,051. His closest match is Cam Skattebo's 2025 rookie year.</li>
+      <li><b>Love</b>, the third overall pick, has played six of Arizona's thirteen games. His likely finish is 507.</li>
+      <li><b>Black, Washington and McGowan</b> are almost entirely runners, with 55 receiving yards between them.</li>
+      <li><b>Miller, Claiborne and Singleton</b> have paces built on a handful of touches. Treat those as noise.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Scrimmage yards are rushing yards plus receiving yards. Pace is scrimmage yards per game played × 17. Likely finish is current yards plus that rate for each game the team has left. Every number comes from ESPN: its 2026 draft results for the 13 running backs, and its game logs and team records, pulled Dec. 9, 2026.</p>
+    <p>Comparisons draw on ESPN game logs for the 325 running backs drafted from 2010 to 2025, of whom 283 have a rookie game log. A match is the smallest combined gap, after the same number of games, in carries, rushing yards, catches, targets, receiving yards and touchdowns per game, yards per carry, and the shape of the running scrimmage-yard line. ESPN returned no rookie log for a few who did play, including Giovani Bernard, so he cannot appear as a match.</p>
+  </footer>
+</div>
+<div id="tip" hidden></div>
+
+<script>window.COMPS=[{"n":"Emmett Johnson","t":"KC","p":161,"cum":[68,103,120,130,154,171,314,348,519,662,758,788],"l":[89,387,31,401,6,788],"c":{"n":"Miles Sanders","y":2019,"p":53,"thru":[116,520,32,359,3,879],"g":16,"yds":1327,"cum":[27,64,190,262,326,418,450,568,641,688,774,879,948,1120,1276,1327]},"c2":"D'Andre Swift (2020)"},{"n":"Jonah Coleman","t":"DEN","p":108,"cum":[58,127,231,319,448,520,613],"l":[104,418,26,195,7,613],"c":{"n":"Cam Skattebo","y":2025,"p":105,"thru":[98,398,23,189,6,587],"g":8,"yds":617,"cum":[9,68,189,279,383,493,587,617]},"c2":"Trent Richardson (2012)"},{"n":"Kaelon Black","t":"SF","p":90,"cum":[70,95,112,125,141,178,237,307,373,388,394,425],"l":[94,395,7,30,2,425],"c":{"n":"Delone Carter","y":2011,"p":119,"thru":[87,347,4,13,2,360],"g":16,"yds":395,"cum":[25,71,82,103,137,182,271,318,326,340,340,360,366,385,384,395]},"c2":"Tevin Coleman (2015)"},{"n":"Mike Washington Jr.","t":"LV","p":122,"cum":[41,48,102,119,129,179,206,289,286,313,355,374],"l":[97,359,4,15,1,374],"c":{"n":"Benny Snell Jr.","y":2019,"p":122,"thru":[90,335,3,23,1,358],"g":13,"yds":449,"cum":[0,23,29,30,30,119,132,235,302,343,344,358,449]},"c2":"Delone Carter (2011)"},{"n":"Jadarian Price","t":"SEA","p":32,"cum":[58,118,140,140,177,255,299,333],"l":[64,235,12,98,1,333],"c":{"n":"Ameer Abdullah","y":2015,"p":54,"thru":[63,225,13,113,2,338],"g":16,"yds":780,"cum":[94,112,154,198,223,292,335,338,360,406,481,548,592,681,729,780]},"c2":"TreVeyon Henderson (2025)"},{"n":"Jeremiyah Love","t":"ARI","p":3,"cum":[50,95,204,259,281,304],"l":[76,268,11,36,2,304],"c":{"n":"David Montgomery","y":2019,"p":73,"thru":[71,231,11,85,2,316],"g":16,"yds":1074,"cum":[45,113,194,261,297,316,463,539,599,649,680,767,853,902,961,1074]},"c2":"Terrance West (2014)"},{"n":"Seth McGowan","t":"IND","p":237,"cum":[0,0,14,52,71,98,146,175,217,294,302],"l":[58,292,6,10,2,302],"c":{"n":"Audric Estime","y":2024,"p":147,"thru":[55,252,4,14,1,266],"g":13,"yds":337,"cum":[14,27,56,60,95,148,173,188,200,218,266,303,337]},"c2":"Bryce Brown (2012)"},{"n":"Kaytron Allen","t":"WSH","p":187,"cum":[16,40,40,41,41,41,86,82,82,82,103],"l":[18,60,3,43,0,103],"c":{"n":"Knile Davis","y":2013,"p":96,"thru":[21,75,4,27,0,102],"g":16,"yds":317,"cum":[17,17,42,44,46,45,50,75,75,99,102,140,187,229,231,317]},"c2":"Blake Corum (2024)"},{"n":"Jam Miller","t":"NE","p":245,"cum":[18,26],"l":[4,18,1,8,0,26],"c":{"n":"Jamaal Williams","y":2017,"p":134,"thru":[4,15,1,5,0,20],"g":16,"yds":818,"cum":[9,20,26,39,40,40,40,72,146,241,376,499,617,647,705,818]},"c2":"Knile Davis (2013)"},{"n":"Demond Claiborne","t":"MIN","p":198,"cum":[2,3,15,21],"l":[6,13,2,8,0,21],"c":{"n":"Trenton Cannon","y":2018,"p":204,"thru":[6,15,1,6,0,21],"g":16,"yds":257,"cum":[21,21,21,21,21,21,94,116,131,166,163,188,195,232,241,257]},"c2":"Darwin Thompson (2019)"},{"n":"Nicholas Singleton","t":"TEN","p":165,"cum":[10,10,12,12,15,19],"l":[9,19,0,0,0,19],"c":{"n":"Zach Evans","y":2023,"p":215,"thru":[8,16,0,0,0,16],"g":10,"yds":19,"cum":[0,10,10,10,10,16,16,16,16,19]},"c2":"Will Shipley (2024)"}];</script>
+<script>
+// name, team + pick, yards, games played, team games, approximate?
+const D = [
+  ["Jonah Coleman", "DEN · #108", 613, 7, 12, 418, 195],
+  ["Emmett Johnson", "KC · #161", 788, 12, 12, 387, 401],
+  ["Jeremiyah Love", "ARI · #3", 304, 6, 13, 268, 36],
+  ["Jadarian Price", "SEA · #32", 333, 8, 12, 235, 98],
+  ["Kaelon Black", "SF · #90", 425, 12, 12, 395, 30],
+  ["Mike Washington Jr.", "LV · #122", 374, 12, 12, 359, 15],
+  ["Seth McGowan", "IND · #237", 302, 11, 12, 292, 10],
+  ["Jam Miller", "NE · #245", 26, 2, 12, 18, 8],
+  ["Kaytron Allen", "WSH · #187", 103, 11, 12, 60, 43],
+  ["Demond Claiborne", "MIN · #198", 21, 4, 12, 13, 8],
+  ["Nicholas Singleton", "TEN · #165", 19, 6, 12, 19, 0],
+];
+const MAX = 1500, f = n => Math.round(n).toLocaleString("en-US"), pct = n => Math.min(100, n / MAX * 100).toFixed(2) + "%";
+const rows = document.getElementById("rows"), tip = document.getElementById("tip");
+D.forEach(([name, team, yds, gp, tg, rush, recv, approx]) => {
+  const ypg = yds / gp, pace = ypg * 17, fin = yds + ypg * (17 - tg), missed = tg - gp, a = approx ? "~" : "";
+  const r = document.createElement("div");
+  r.className = "row"; r.tabIndex = 0;
+  r.innerHTML = `<div class="who"><strong>${name}</strong><small>${team} · ${gp} game${gp > 1 ? "s" : ""}</small><small>${rush} rush + ${recv} rec</small></div>
+    <div class="track"><div class="bar pace" style="width:${pct(pace)}"></div><div class="bar now" style="width:${pct(yds)}"></div>${missed ? `<div class="fin" style="left:${pct(fin)}"></div>` : ""}</div>
+    <div class="num tnum"><b>${a}${f(pace)}</b><small>${a}${f(yds)} now</small></div>`;
+  const html = `<b>${name}</b><table>
+    <tr><td>Rushing yards</td><td>${f(rush)}</td></tr>
+    <tr><td>Receiving yards</td><td>${f(recv)}</td></tr>
+    <tr><td>Scrimmage yards</td><td>${a}${f(yds)}</td></tr>
+    <tr><td>Games played</td><td>${gp} of ${tg}</td></tr>
+    <tr><td>Scrimmage yards per game</td><td>${a}${ypg.toFixed(1)}</td></tr>
+    <tr><td>17-game pace</td><td>${a}${f(pace)}</td></tr>
+    <tr><td>Likely finish</td><td>${a}${f(fin)}</td></tr></table>`;
+  const show = (x, y) => {
+    tip.innerHTML = html; tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - w - 8)) + "px";
+    tip.style.top = (y + h + 22 > innerHeight ? y - h - 12 : y + 16) + "px";
+  };
+  r.addEventListener("pointermove", e => show(e.clientX, e.clientY));
+  r.addEventListener("pointerleave", () => tip.hidden = true);
+  r.addEventListener("focus", () => { const b = r.getBoundingClientRect(); show(b.left + 40, b.bottom - 8); });
+  r.addEventListener("blur", () => tip.hidden = true);
+  rows.appendChild(r);
+});
+addEventListener("scroll", () => tip.hidden = true, { passive: true });
+
+// line chart + comparison table
+const C = window.COMPS || [], svg = document.getElementById("lc"), sel = document.getElementById("pick"),
+  cap = document.getElementById("lccap"), tb = document.getElementById("cmp");
+const last = n => n.replace(/ (Jr\.|II|III)$/, "").split(" ").slice(1).join(" ");
+const pl = (n, w) => n + " " + (n === 1 ? w : w === "catch" ? "catches" : w === "carry" ? "carries" : w + "s");
+const ln = l => `${pl(l[0], "carry")} for ${l[1]} yards, ${pl(l[2], "catch")} for ${l[3]}, ${l[4]} TD`;
+let cur = 0, pts = [], hv = null;
+function draw() {
+  if (!C.length) return;
+  const W = svg.clientWidth || 640, H = Math.round(Math.max(280, Math.min(440, W * .58)));
+  const m = { l: 44, r: 14, t: 16, b: 38 }, X = g => m.l + g / 17 * (W - m.l - m.r), Y = v => H - m.b - v / 1500 * (H - m.t - m.b);
+  const path = a => "M" + [0, ...a].map((v, i) => X(i).toFixed(1) + " " + Y(v).toFixed(1)).join("L");
+  let h = "";
+  for (const v of [0, 250, 500, 750, 1000, 1250, 1500]) h += `<line class="g" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tk" x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v.toLocaleString("en-US")}</text>`;
+  for (let g = 1; g <= 17; g += W < 520 ? 4 : 2) h += `<text class="tk" x="${X(g)}" y="${H - m.b + 17}" text-anchor="middle">${g}</text>`;
+  h += `<text class="tk" x="${(m.l + W - m.r) / 2}" y="${H - 3}" text-anchor="middle">Games played</text>`;
+  pts = [];
+  C.forEach((p, i) => { if (i !== cur) h += `<path class="bg" data-i="${i}" d="${path(p.cum)}"/>`; p.cum.forEach((v, k) => pts.push([X(k + 1), Y(v), i, k + 1, v, p.n])); });
+  const p = C[cur], c = p.c, n = p.cum.length;
+  c.cum.forEach((v, k) => pts.push([X(k + 1), Y(v), -1, k + 1, v, `${c.n} (${c.y})`]));
+  const ex = X(n), ey = Y(p.cum[n - 1]), cx = X(c.g), cy = Y(c.yds);
+  h += `<path class="cp" d="${path(c.cum)}"/><path class="halo" d="${path(p.cum)}"/><path class="me" d="${path(p.cum)}"/>`;
+  h += `<circle class="cpd" cx="${cx}" cy="${cy}" r="4.5"/><circle class="med" cx="${ex}" cy="${ey}" r="5"/>`;
+  const end = x => x > W - 140, close = Math.abs(cx - ex) < 110 && Math.abs(cy - ey) < 28;
+  h += `<text class="lb" x="${ex + (end(ex) ? -9 : 9)}" y="${Math.max(14, ey - 10)}" text-anchor="${end(ex) ? "end" : "start"}">${last(p.n)} ${p.l[5]}</text>`;
+  h += `<text class="lb" x="${cx + (end(cx) ? -9 : 9)}" y="${close ? cy + 21 : Math.max(14, cy - 10)}" text-anchor="${end(cx) ? "end" : "start"}">${last(c.n)} ’${String(c.y).slice(2)} · ${c.yds}</text>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px"; svg.innerHTML = h;
+  cap.innerHTML = `<b>${p.n}</b> through ${pl(n, "game")}: ${ln(p.l)}, ${p.l[5]} scrimmage yards. <b>${c.n}</b> (${c.y}, pick ${c.p}) at the same point: ${ln(c.thru)}, ${c.thru[5]} scrimmage yards. ${last(c.n)} finished that rookie season with ${c.yds} scrimmage yards in ${pl(c.g, "game")}.`;
+}
+function pickPlayer(i) {
+  cur = i; sel.value = i; draw();
+  tb.querySelectorAll("tr").forEach((r, k) => r.classList.toggle("on", k === i));
+}
+C.forEach((p, i) => {
+  sel.insertAdjacentHTML("beforeend", `<option value="${i}">${p.n} (${p.t})</option>`);
+  const c = p.c;
+  tb.insertAdjacentHTML("beforeend", `<tr><th scope="row"><button class="rb" type="button" data-i="${i}">${p.n}</button><small>${p.t} · #${p.p}</small></th><td>${p.cum.length}</td><td>${p.l[0]} for ${p.l[1]}</td><td>${p.l[2]} for ${p.l[3]}</td><td>${c.n}<small>${c.y} · #${c.p}</small></td><td>${c.thru[0]} for ${c.thru[1]}<small>${c.thru[2]} catches for ${c.thru[3]}</small></td><td>${c.yds} yds in ${pl(c.g, "game")}</td><td>${p.c2}</td></tr>`);
+});
+sel.addEventListener("change", () => pickPlayer(+sel.value));
+tb.addEventListener("click", e => { const b = e.target.closest(".rb"); if (b) { pickPlayer(+b.dataset.i); document.getElementById("lc").scrollIntoView({ block: "center", behavior: "smooth" }); } });
+function near(e) {
+  const r = svg.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  let b = null, bd = 28 * 28;
+  for (const q of pts) { const d = (q[0] - x) ** 2 + (q[1] - y) ** 2; if (d < bd) { bd = d; b = q; } }
+  return b;
+}
+svg.addEventListener("pointermove", e => {
+  const q = near(e);
+  if (hv) hv.classList.remove("hv"); hv = null;
+  if (!q) { tip.hidden = true; return; }
+  hv = svg.querySelector(`.bg[data-i="${q[2]}"]`); if (hv) hv.classList.add("hv");
+  tip.innerHTML = `<b>${q[5]}</b><br>Game ${q[3]} · ${q[4]} scrimmage yards`; tip.hidden = false;
+  const w = tip.offsetWidth, hh = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(e.clientX + 14, innerWidth - w - 8)) + "px";
+  tip.style.top = (e.clientY - hh - 12 < 0 ? e.clientY + 16 : e.clientY - hh - 12) + "px";
+});
+svg.addEventListener("pointerleave", () => { tip.hidden = true; if (hv) hv.classList.remove("hv"); });
+svg.addEventListener("click", e => { const q = near(e); if (q && q[2] >= 0) pickPlayer(q[2]); });
+addEventListener("resize", draw);
+pickPlayer(0);
+</script>
+
+</body></html>
