@@ -1,0 +1,52 @@
+{
+ "week": "15 and the early Week 16 games", "prev": 13, "date": "Dec. 27, 2026.", "prev_date": "Dec. 9, 2026.",
+ "wr26": {
+  "lead": "Carnell Tate has 932 yards, more than 200 ahead of anyone else in the class, and is the only rookie on a 1,000-yard pace. He needs 68 more yards with three games left.",
+  "facts": [["932", "Tate's yards so far, most in the class"], ["77.7", "Tate's yards per game, best in the class"], ["1", "rookie producing at a 1,000-yard rate"]],
+  "notes": [
+   "<b>Tate</b> had 112 yards in Week 14 and 21 in Week 15. He has played twelve of Tennessee's fourteen games, his rate works out to 1,320, and his likely finish is 1,165. His closest match is Keenan Allen's 2013 rookie year.",
+   "<b>Concepcion</b> added 115 yards over the two weeks and is second in the class with 719. He has played all fourteen Browns games, so his pace and likely finish are the same number: 873.",
+   "<b>Douglas and Boston</b> are close behind with 576 and 570. Their likely finishes are 733 and 702.",
+   "<b>Fields</b> has 5 yards over his last two games and has slipped to fifth with 544.",
+   "<b>Williams</b> missed Week 14 and has 526 in twelve games. His likely finish is 658.",
+   "<b>Cooper</b> played Weeks 14 and 15 for 33 yards. He has played eight of the Jets' fourteen games, and his likely finish is 466.",
+   "<b>Lemon</b> has already played Week 16: 532 yards in all fifteen of Philadelphia's games.",
+   "<b>Tyson</b> has 256 yards in seven games. Sarratt, Thompson and CJ Williams have paces built on two or three games. Treat those as noise."
+  ]
+ },
+ "wr25": {
+  "lead": "Matthew Golden (1,225 yards) and Tetairoa McMillan (1,144) have both passed 1,000 in their second seasons. Luther Burden III and Pat Bryant are also on a 1,000-yard pace.",
+  "facts": [["1,225", "Golden's yards so far, most in the class"], ["4", "second-year receivers on a 1,000-yard pace"], ["15", "have already passed their rookie-year total"]],
+  "notes": [
+   "<b>Golden</b> has played all fifteen of Green Bay's games, Week 16 included, and is tracking to 1,388. His closest match, Alshon Jeffery in 2013, went from 367 yards as a rookie to 1,421.",
+   "<b>McMillan</b> had 171 yards in Week 15 and passed 1,000. He is tracking to 1,389 after 1,014 as a rookie. His closest match is Tee Higgins's second season, which ended at 1,091.",
+   "<b>Burden</b> has 908 yards and is tracking to 1,029. His closest match is now Jamison Crowder's 2016.",
+   "<b>Bryant</b> has 294 yards over his last three games, including 131 in Week 16. He missed four games, so his likely finish is 794; his closest match is Randall Cobb's 2012.",
+   "<b>Egbuka</b> is still the biggest drop. He had 938 yards as a rookie and is tracking to 690.",
+   "<b>Higgins</b> had 525 yards as a rookie and has not played in 2026. <b>Travis Hunter</b>, the second overall pick in 2025, is not here: ESPN's draft results list him as a cornerback."
+  ]
+ },
+ "career": {
+  "lead": "Tetairoa McMillan has 2,158 yards in 31 career games, the most in the 2025 class by nearly 600. His closest match over the same stretch is DK Metcalf, who had 2,182.",
+  "facts": [["2,158", "McMillan's career yards, most in the class"], ["4", "receivers past 1,200 career yards"], ["26", "of the 31 drafted have a career catch"]],
+  "notes": [
+   "<b>McMillan</b> tracks DK Metcalf closely through 31 games: 146 catches to Metcalf's 138, and 2,158 yards to 2,182. Metcalf ended his first two seasons with 2,203 yards in 32 games.",
+   "<b>Golden</b> is second with 1,586. His closest match is Courtland Sutton, who reached 1,816 after two seasons.",
+   "<b>Burden</b> has 1,560, nearly level with the 1,585 Michael Pittman Jr. had over his whole first two seasons.",
+   "<b>Egbuka</b> has 1,425. His closest match is now Darnell Mooney, who reached 1,686 after two seasons.",
+   "<b>Bryant</b> passed 1,000 career yards. His closest match is Randall Cobb, who reached 1,329 after two seasons.",
+   "<b>Jayden Higgins</b> has not played in 2026, so his line stops at 17 games. Matches run back to the 2010 draft, as far as ESPN's game logs line up reliably with its draft results."
+  ]
+ },
+ "rb": {
+  "lead": "Emmett Johnson still leads with 811 scrimmage yards, but 23 over his last two games dropped him just under a 1,000-yard pace. Jonah Coleman is closing in with 786 and is the only back producing at a 1,000-yard rate, though he has played ten of Denver's fifteen games.",
+  "facts": [["811", "Johnson's scrimmage yards, most in the class"], ["78.6", "Coleman's scrimmage yards per game, best in the class"], ["1", "rookie producing at a 1,000-yard rate"]],
+  "notes": [
+   "<b>Johnson</b> has played every game and is on a 985-yard pace. 401 of his 811 yards have come on catches. His closest match is now Jeremy Langford's 2015 rookie year.",
+   "<b>Coleman</b> has 173 yards over his last three games, Week 16 included. His rate works out to 1,336, but with two games left his likely finish is 943. His closest match is Ashton Jeanty's 2025 rookie year.",
+   "<b>Black (516) and Washington (496)</b> are almost entirely runners: with McGowan, they have 71 receiving yards between them.",
+   "<b>Love</b>, the third overall pick, has still played only six of Arizona's fourteen games. His likely finish is 456.",
+   "<b>Miller, Claiborne and Singleton</b> have paces built on a handful of touches. Treat those as noise."
+  ]
+ }
+}
